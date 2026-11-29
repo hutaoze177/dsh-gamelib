@@ -1,0 +1,23 @@
+# 运行时数据 —— 绝不入库
+config.json
+index.csv
+game-catalog.md
+game-names.csv
+game-engine-map.csv
+icons/
+.gamelib-fast-meta.json
+*.tmp
+
+# 备份
+*.bak-*
+*.bak
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

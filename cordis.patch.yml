@@ -1,0 +1,3 @@
+- insert:
+    - id: gamelib
+      name: 'dsh-gamelib'

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "dsh-gamelib 插件源",
+    "en": "dsh-gamelib plugin index"
+  },
+  "description": {
+    "zh": "把本地 PC 游戏库接进 DSH 的插件。",
+    "en": "Bring a local PC game library into DSH."
+  },
+  "metadata": {
+    "categories": {
+      "tools": { "title": { "zh": "工具", "en": "Tools" } }
+    },
+    "labels": {
+      "windows-only": { "title": { "zh": "仅 Windows", "en": "Windows only" } }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-gamelib",
+      "title": { "zh": "本地游戏库", "en": "Game Library" },
+      "description": {
+        "zh": "侧栏浏览本地 PC 游戏库，让 AI 直接搜索/查询/打开游戏文件夹，索引增量重建。",
+        "en": "Browse a local PC game library in the sidebar; let the agent search, inspect, and open game folders."
+      },
+      "author": "REPLACE_AUTHOR",
+      "homepage": "https://github.com/REPLACE_OWNER/dsh-gamelib",
+      "repository": {
+        "url": "https://github.com/REPLACE_OWNER/dsh-gamelib"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": ["game-library", "gamelib", "games", "windows"],
+        "labels": ["windows-only"],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1795991954,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/REPLACE_OWNER/dsh-gamelib",
+            "commit": "REPLACE_COMMIT_SHA"
+          },
+          "engines": { "dsh": ">=0.2.2-rc.3 <0.3.0" }
+        }
+      ]
+    }
+  ]
+}
