@@ -1,5 +1,13 @@
 # dsh-gamelib · 本地游戏库插件
 
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.3-4f46e5)](https://github.com/deepseek-ai/deepseek-harness)
+[![license](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows-0078d4)](#已知限制)
+
+> **一句话**：让 DSH 能「看见」你的本地游戏库 —— 侧栏可以像卡片一样浏览，
+> AI 可以听懂「库里有几个 Unreal 游戏」「打开 XXX 的文件夹」这种话。
+
+
 把本地 PC 游戏库接进 DSH：**侧栏页面浏览** + **让 AI 直接搜索、查询、打开游戏文件夹**。
 
 - 侧栏打开游戏库，卡片式浏览（图标/类型/体积/汉化/MOD 标记）
@@ -9,7 +17,26 @@
 
 ---
 
+## 从插件市场一键安装（推荐）
+
+1. 打开 DSH 侧栏的**插件**
+2. 在**实验性插件**下启用**自定义插件索引**
+3. 切到**发现**标签页，添加索引源：
+
+```
+https://raw.githubusercontent.com/hutaoze177/dsh-gamelib/main/index.json
+```
+
+4. 找到「本地游戏库」，点安装
+
+装完重启 DSH，然后看下面的[首次配置](#首次配置)。
+
+> 插件市场按 `git+https://...#<commit>` 精确锁定版本安装，索引里的 commit 会随发版更新。
+
+---
+
 ## 装什么
+
 
 **只有一个包：`dsh-gamelib`。** 它同时提供宿主侧（扫盘、页面、AI 工具）和界面侧
 （输入框上方的胶囊按钮、侧栏「游戏库」卡片）。
