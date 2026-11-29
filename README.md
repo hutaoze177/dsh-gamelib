@@ -7,6 +7,28 @@
 > **一句话**：让 DSH 能「看见」你的本地游戏库 —— 侧栏可以像卡片一样浏览，
 > AI 可以听懂「库里有几个 Unreal 游戏」「打开 XXX 的文件夹」这种话。
 
+## 长什么样
+
+<p align="center">
+  <img src="docs/screenshots/sidebar.png" alt="侧栏游戏库" width="880">
+</p>
+
+点输入框上方的**游戏库**胶囊，右侧栏就展开游戏库：顶部是统计和筛选（游戏数 / 总容量 /
+汉化 / 已改 BepInEx / 大于 5GB / 按库根过滤），下面是卡片列表，每张卡显示图标、
+类型标签（`3D` `SLG` `VR` 是分开的多个标签）、汉化与 MOD 标记、体积。
+
+<details>
+<summary>只看侧栏面板（竖图）</summary>
+
+<p align="center">
+  <img src="docs/screenshots/panel.png" alt="游戏库面板" width="360">
+</p>
+
+</details>
+
+> 截图里的游戏名做了马赛克处理。
+
+
 
 把本地 PC 游戏库接进 DSH：**侧栏页面浏览** + **让 AI 直接搜索、查询、打开游戏文件夹**。
 
