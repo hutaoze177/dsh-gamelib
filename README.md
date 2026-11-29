@@ -13,7 +13,13 @@
   <img src="docs/screenshots/sidebar.png" alt="侧栏游戏库" width="880">
 </p>
 
-点输入框上方的**游戏库**胶囊，右侧栏就展开游戏库：顶部是统计和筛选（游戏数 / 总容量 /
+点输入框上方的这个胶囊：
+
+<p align="center">
+  <img src="docs/screenshots/pill.png" alt="游戏库胶囊" width="440">
+</p>
+
+右侧栏就展开游戏库：顶部是统计和筛选（游戏数 / 总容量 /
 汉化 / 已改 BepInEx / 大于 5GB / 按库根过滤），下面是卡片列表，每张卡显示图标、
 类型标签（`3D` `SLG` `VR` 是分开的多个标签）、汉化与 MOD 标记、体积。
 
