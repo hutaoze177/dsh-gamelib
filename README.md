@@ -9,39 +9,33 @@
 
 ## 长什么样
 
-<p align="center">
-  <img src="docs/screenshots/sidebar.png" alt="侧栏游戏库" width="880">
-</p>
-
-点输入框上方的这个胶囊：
+### 在 DSH 里
 
 <p align="center">
-  <img src="docs/screenshots/pill.png" alt="游戏库胶囊" width="440">
+  <img src="docs/screenshots/in-app.png" alt="游戏库在 DSH 右侧栏里">
 </p>
 
-右侧栏就展开游戏库：顶部是统计和筛选（游戏数 / 总容量 /
-汉化 / 已改 BepInEx / 大于 5GB / 按库根过滤），下面是卡片列表，每张卡显示图标、
-类型标签（`3D` `SLG` `VR` 是分开的多个标签）、汉化与 MOD 标记、体积。
-
-<details>
-<summary>只看侧栏面板（竖图）</summary>
+### 点这个胶囊打开
 
 <p align="center">
-  <img src="docs/screenshots/panel.png" alt="游戏库面板" width="360">
+  <img src="docs/screenshots/pill.png" alt="游戏库胶囊" width="420">
 </p>
 
-</details>
+顶部是统计和筛选（游戏数 / 总容量 / 汉化 / 已改 BepInEx / 大于 5GB / 按库根过滤），
+下面是卡片列表，每张卡显示图标、类型标签（`3D` `SLG` `VR` 是分开的多个标签）、
+汉化与 MOD 标记、体积。
 
-> 截图里的游戏名做了马赛克处理。
+### 点任意一行展开详情
 
+<div align="center">
+  <img src="docs/screenshots/detail.png" alt="展开详情" width="440">
+</div>
 
+详情里能看到主程序、完整路径、盘位、引擎、类型、大小、汉化和 MOD 状态，
+还有**打开文件夹**和**复制路径**两个按钮 —— 所以「库里有几个 Unreal 游戏」
+和「打开 XXX 的文件夹」这两件事，人点也行、让 AI 做也行。
 
-把本地 PC 游戏库接进 DSH：**侧栏页面浏览** + **让 AI 直接搜索、查询、打开游戏文件夹**。
-
-- 侧栏打开游戏库，卡片式浏览（图标/类型/体积/汉化/MOD 标记）
-- AI 可以问「库里有几个 Unity 游戏」「dol 在哪」「打开 XXX 的文件夹」
-- 索引增量重建，改动几个游戏后重建只要几秒（全量约 1 分钟）
-- 页面与 AI 读同一份 `index.csv`，永远一致
+> 截图里的游戏名做了遮盖处理，生成这些图时工作区会话和历史消息也一并盖掉了。
 
 ---
 
