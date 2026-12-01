@@ -1,6 +1,6 @@
 {
   "name": "dsh-gamelib",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "把本地 PC 游戏库接进 DSH：侧栏页面浏览、AI 直接搜索/查询/打开游戏文件夹、增量重建索引。",
   "type": "module",
   "main": "lib/index.js",
