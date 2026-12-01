@@ -482,7 +482,7 @@ function openFolder(path, msgEl, btn){
   };
   if(btn) btn.disabled = true;
   say('正在打开…');
-  fetch(API + '/open?path=' + encodeURIComponent(path), {cache:'no-store'})
+  fetch(API + '/open', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({path: path}), cache:'no-store'})
     .then(res=>res.json())
     .then(data=>say(data.ok ? '✓ 已在资源管理器打开' : '✗ ' + data.message, data.ok ? 'ok' : 'err'))
     .catch(()=>say('✗ 连不上本地服务，请先跑 start-server.ps1', 'err'))
@@ -578,7 +578,7 @@ rb.onclick = ()=>{
   rb.classList.add('busy');
   rb.classList.remove('fail');
   rb.textContent = '🔄 正在启动…';
-  fetch(API + '/rebuild', {cache:'no-store'})
+  fetch(API + '/rebuild', {method:'POST', cache:'no-store'})
     .then(r=>r.json())
     .then(d=>{ rbPaint(d.state); rbPoll(); })
     .catch(()=>{
