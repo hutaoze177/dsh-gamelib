@@ -43,7 +43,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/hutaoze177/dsh-gamelib",
-            "commit": "a94a1c76b28b044ced993c6b88b390a71c7e39d4"
+            "commit": "1d82e640c1563138e8647e36fc7977f6ce753460"
           },
           "engines": { "dsh": ">=0.2.2-rc.3 <0.3.0" }
         }
