@@ -1,6 +1,6 @@
 # dsh-gamelib · 本地游戏库插件
 
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.3-4f46e5)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-4f46e5)](https://github.com/deepseek-ai/deepseek-harness)
 [![license](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows-0078d4)](#已知限制)
 
@@ -101,14 +101,15 @@ Copy-Item .\dsh-gamelib "$dst\dsh-gamelib" -Recurse -Force
 
 ### 4. 检查装好了
 
-浏览器打开 `http://127.0.0.1:<DSH端口>/gamelib/ping`，应该看到：
+打开 DSH 后，点输入框上方的 **🎮 游戏库** 胶囊或右侧栏「添加标签 → 游戏库」，能看到游戏库列表或首次配置引导即可。
+
+也可以在**已登录 DSH 的浏览器会话**里打开 `http://127.0.0.1:<DSH端口>/api/gamelib/ping`（未携带 DSH 登录凭证直接访问会返回 `401 unauthorized`），应该看到：
 
 ```json
-{"ok":true,"games":0,"roots":[],"localOrigin":"http://127.0.0.1:8899"}
+{"ok":true,"stage":2,"channel":"connection.fetch","games":0,"roots":[]}
 ```
 
-> 端口每次重启 DSH 都会变，去「设置 → 通用」或看窗口标题里的地址。
-> `localOrigin` 是插件自己起的第二个端口（默认 8899），侧栏用它打开页面。
+> 端口每次重启 DSH 都会变，去「设置 → 通用」或看日志里的 `dsh web:` 地址。所有接口均走 DSH 官方 `connection.fetch.register` 鉴权通道，不再另起独立端口。
 
 ## 首次配置
 
@@ -153,7 +154,7 @@ Copy-Item .\dsh-gamelib "$dst\dsh-gamelib" -Recurse -Force
 1. 点输入框上方的 **游戏库** 胶囊，或
 2. 设置 → 侧边卡片 → 侧栏内容 → 添加「游戏库」
 
-页面里可以：按类型/汉化/MOD/体积筛选、点名字改显示名、点路径打开文件夹、点重建。
+面板里可以：按类型/汉化/MOD/体积/库根筛选，点任意行展开详情（修改真名/灰名/类型标签、打开文件夹、复制路径），顶部支持增量刷新与全量重建。
 
 ### 让 AI 用
 
@@ -172,21 +173,15 @@ dol 在哪，多大
 
 ## 接口
 
-装好之后这些地址可用（`<port>` = DSH 端口，`<local>` = 8899 那个独立端口）：
+装好之后这些地址经 DSH 官方 `/api` 闸门（`connection.admit()` + `owner` 校验）可用：
 
 | 地址 | 说明 |
 |---|---|
-| `GET /gamelib/ping` | 自检：条数、库根、独立端口地址 |
-| `GET /gamelib/library.html` | 游戏库页面 |
-| `GET /gamelib/icons/<hex>.png` | 游戏图标 |
-| `POST /gamelib/api/label` | 改显示名/别名/类型 |
-| `GET /gamelib/api/open?path=` | 打开文件夹（只能打开库根下的路径） |
-| `GET /gamelib/api/rebuild` | 全量重建 |
-| `GET /gamelib/api/rebuild/fast` | 增量重建 |
-| `GET /gamelib/api/rebuild/status` | 重建进度 |
+| `GET /api/gamelib/ping` | 自检：通道状态、条数、库根 |
+| `POST /api/gamelib/rpc` | 统一操作通道，JSON 请求体 `{ "method": "...", "payload": {} }`（支持 `list` / `label` / `open` / `rebuild` / `rebuildStatus` / `diag`） |
+| `GET /api/gamelib/icon?name=<hex>.png` | 游戏图标（仅允许十六进制文件名） |
 
-> 侧栏的 browser 是 Electron webview，它的请求拦截规则是「端口与宿主相同 + 本机地址 → 拒绝」。
-> 所以侧栏必须走 `localOrigin`（8899），用 DSH 自己的端口在侧栏里永远打不开。
+> 侧栏面板以原生 React 组件直接渲染在 DSH 主文档内，通过同源 `/api/gamelib/*` 经官方 `connection` 通道通信，不另起监听端口。
 
 ---
 
@@ -208,14 +203,14 @@ dol 在哪，多大
 
 ## 排错
 
-**装完 `/gamelib/ping` 404**
-→ bundles 没加对，或者包目录名字不对。看 DSH 日志里的 `cannot resolve profile bundle`。
+**装完 `/api/gamelib/ping` 404**
+→ bundles 没加对，或者包目录名字不对。看 DSH 日志里的 `cannot resolve profile bundle`（注意：未带 DSH 登录态直接访问 `/api/gamelib/ping` 返回 `401` 说明接口已挂上且鉴权生效）。
 
 **页面空白 / 一直显示引导页**
 → 看 `%USERPROFILE%\.dsh-gamelib\config.json` 里的路径存不存在。引导页上「当前游戏库目录」那一栏会标出「（不存在）」。
 
-**侧栏打不开页面，但浏览器能打开**
-→ 这是正常的：侧栏不能用 DSH 自己的端口。确认胶囊走的是 `localOrigin`。
+**看不到「游戏库」侧栏面板或胶囊**
+→ 确认 `dsh-gamelib` 已加入 profile 的 `bundles` 并重启 DSH，查看 `desktop-next.log` 里是否有 `[gamelib][client-diag] {"event":"sidebar-tab-registered", ...}`。
 
 **重建报「没有可扫描的游戏库目录」**
 → `config.json` 里 `libraryRoots` 是空的，或者路径全都不存在。
