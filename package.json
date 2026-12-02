@@ -9,12 +9,13 @@
     "./client": { "default": "./lib/client.js" },
     "./package.json": "./package.json"
   },
-  "engines": { "dsh": ">=0.2.2-rc.3 <0.3.0", "node": ">=20" },
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0", "node": ">=20" },
   "dsh": {
     "manifestVersion": 1,
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "inject": [
+        "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-sidebar-right"
