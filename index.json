@@ -38,12 +38,12 @@
       },
       "versions": [
         {
-          "version": "0.2.1",
-          "publishTimestamp": 1796104749,
+          "version": "0.3.0",
+          "publishTimestamp": 1796177976,
           "source": {
             "type": "git",
             "url": "https://github.com/hutaoze177/dsh-gamelib",
-            "commit": "b40b676426685a530bbeaa49dd650327a5d90274"
+            "commit": "c0d73b73b058891a11067d510fe7af1e4fe42986"
           },
           "engines": { "dsh": ">=0.2.2-rc.3 <0.3.0" }
         }
